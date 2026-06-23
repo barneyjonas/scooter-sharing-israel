@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-i18n-meta="homepageMeta" content="Compare shared e-scooter operators in Israel by city, operating model, pricing visibility, app rules and public data status.">
+  <meta property="og:title" content="Scooter Sharing Israel | Shared e-scooter operators by city">
+  <meta property="og:description" content="Compare shared e-scooter operators in Israel by city, parking model, app rules and public data status.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barneyjonas.github.io/scooter-sharing-israel/">
+  <title data-i18n-title="homepageTitle">Scooter Sharing Israel | Shared e-scooter operators by city</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Google Analytics — replace G-XXXXXXXXXX with your property ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+<div id="app">
+  <a class="skip-link" href="#providers">Skip to providers</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" data-i18n-html="brandFull">Scooter Sharing <span>Israel</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page" data-i18n="navHome">Home</a>
+        <a href="compare.html" data-i18n="navCompare">Compare</a>
+        <a href="guide.html" data-i18n="navGuide">Guide</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="faq.html" data-i18n="navFaq">FAQ</a>
+      </nav>
+      <div class="language-switcher" aria-label="Language">
+        <button type="button" data-lang-button="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-button="he" aria-pressed="false">עברית</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">Independent overview · Israel</span>
+          <h1 data-i18n-html="heroTitle">Shared scooters.<br>Clearer rules.</h1>
+          <p class="lead" data-i18n="heroLead">Compare publicly verifiable shared e-scooter operators in Israel by city, parking model, app requirements, public feeds and source quality.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#providers" data-i18n="heroPrimary">Find operators</a>
+            <a class="button secondary" href="methodology.html" data-i18n="heroSecondary">What we include</a>
+          </div>
+        </div>
+        <aside class="stat-panel" aria-label="MVP database summary">
+          <div class="stat"><strong>4</strong><span data-i18n="statProviders">operators mapped</span></div>
+          <div class="stat"><strong>4</strong><span data-i18n="statTypes">service types classified</span></div>
+          <div class="stat"><strong data-i18n="statCityFirstTitle">Zone-first</strong><span data-i18n="statCityFirstText">built around real parking and geofence rules</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section quick-start" aria-labelledby="quick-start-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="quick-start-title" data-i18n="quickTitle">Start with your city</h2>
+            <p data-i18n="quickText">These shortcuts are not recommendations; they pre-filter the operator overview.</p>
+          </div>
+        </div>
+        <div class="choice-grid quick-choice-grid five-col">
+          <button class="choice-card choice-button" data-filter-city="Tel Aviv-Yafo" type="button">
+            <h3 data-i18n="quickTelAvivTitle">Tel Aviv</h3>
+            <p data-i18n="quickTelAvivText">Show operators with verified Tel Aviv-Yafo presence.</p>
+          </button>
+          <button class="choice-card choice-button" data-filter-city="Herzliya" type="button">
+            <h3 data-i18n="quickJerusalemTitle">Herzliya</h3>
+            <p data-i18n="quickJerusalemText">Show operators with verified Herzliya presence or feeds.</p>
+          </button>
+          <button class="choice-card choice-button" data-filter-usecase="GBFS available" type="button">
+            <h3 data-i18n="quickFamilyTitle">GBFS data</h3>
+            <p data-i18n="quickFamilyText">Show operators tagged for public data availability.</p>
+          </button>
+          <button class="choice-card choice-button" data-filter-usecase="Gush Dan" type="button">
+            <h3 data-i18n="quickNoCarTitle">Gush Dan</h3>
+            <p data-i18n="quickNoCarText">Show operators relevant to the Tel Aviv metropolitan area.</p>
+          </button>
+          <a class="choice-card choice-link" href="guide.html#tourist">
+            <h3 data-i18n="quickTouristTitle">Visiting Israel?</h3>
+            <p data-i18n="quickTouristText">Check age, licence, helmet and app rules before riding.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section taxonomy-strip" aria-labelledby="taxonomy-title">
+      <div class="container">
+        <div class="section-header compact">
+          <div>
+            <h2 id="taxonomy-title" data-i18n="taxonomyTitle">Service types used here</h2>
+            <p data-i18n="taxonomyText">Israeli shared scooters are dockless, but trips are controlled by apps, parking cells, municipal permits and geofenced zones.</p>
+          </div>
+        </div>
+        <div class="taxonomy-grid">
+          <article class="taxonomy-card"><h3 data-i18n="taxRoundTitle">Dockless geofenced</h3><p data-i18n="taxRoundText">Rides can start near available scooters but must follow app-defined operating zones.</p></article>
+          <article class="taxonomy-card"><h3 data-i18n="taxFloatingTitle">Designated parking</h3><p data-i18n="taxFloatingText">Trips may need to end in marked parking cells or approved areas.</p></article>
+          <article class="taxonomy-card"><h3 data-i18n="taxRentalTitle">Multi-city networks</h3><p data-i18n="taxRentalText">Some operators publish coverage across several Gush Dan cities.</p></article>
+          <article class="taxonomy-card"><h3 data-i18n="taxBrandTitle">Public data feeds</h3><p data-i18n="taxBrandText">GBFS feeds can expose structured mobility data for maps and audits.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section map-section" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="map-title" data-i18n="mapTitle">Coverage map</h2>
+            <p data-i18n="mapText">City-level orientation map based on the current operator database. Markers show verified or approximate city coverage, not live scooter availability.</p>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-card">
+            <div id="coverageMap" class="coverage-map" role="img" aria-label="Map of approximate shared scooter coverage in Israel"></div>
+            <p class="map-fallback" id="mapFallback" data-i18n="mapFallback">If the interactive map does not load, check the city list next to it. The MVP uses external map tiles and requires an internet connection.</p>
+          </div>
+          <aside class="map-panel" aria-label="Map explanation">
+            <h3 data-i18n="mapReadTitle">How to read this map</h3>
+            <ul>
+              <li data-i18n="mapLi1">Markers represent cities or areas, not exact scooter locations.</li>
+              <li data-i18n="mapLi2">The map updates together with the operator filters below.</li>
+              <li data-i18n="mapLi3">GBFS and municipal zone links are shown as sources, not rendered as live polygons yet.</li>
+            </ul>
+            <div class="coverage-list" id="coverageList"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="providers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="providersTitle">Operator overview</h2>
+            <p data-i18n="providersText">Filter the first database by city, trip type, service model, pricing model and visitor-friendliness.</p>
+          </div>
+        </div>
+
+        <form class="filters" aria-label="Operator filters" onsubmit="return false;">
+          <div class="filter-field primary-filter">
+            <label for="cityFilter" data-i18n="cityLabel">City / area</label>
+            <select id="cityFilter"></select>
+          </div>
+          <div class="filter-field primary-filter">
+            <label for="useCaseFilter" data-i18n="tripTypeLabel">Trip type</label>
+            <select id="useCaseFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="serviceFilter" data-i18n="serviceModelLabel">Service model</label>
+            <select id="serviceFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="pricingFilter" data-i18n="pricingLabel">Pricing</label>
+            <select id="pricingFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="appFilter" data-i18n="appRequiredLabel">App required</label>
+            <select id="appFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label for="touristFilter" data-i18n="touristLabel">Tourist</label>
+            <select id="touristFilter"></select>
+          </div>
+          <div class="filter-field">
+            <label>&nbsp;</label>
+            <button class="reset" id="resetFilters" type="button" data-i18n="resetFilters">Reset filters</button>
+          </div>
+        </form>
+
+        <p class="result-count" id="resultCount"></p>
+        <div class="provider-grid" id="providerGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container methodology-callout">
+        <div>
+          <h2 data-i18n="methodologyCalloutTitle">Method before completeness</h2>
+          <p data-i18n="methodologyCalloutText">This MVP separates verified operator presence from unresolved details such as exact prices, real fleet size, operating hours, permit records and app-only eligibility checks.</p>
+        </div>
+        <a class="button secondary" href="methodology.html" data-i18n="methodologyButton">Read methodology</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container disclaimer">
+        <strong data-i18n="disclaimerLabel">Disclaimer.</strong> <span data-i18n="disclaimerText">This website is an independent MVP overview. Prices, availability, operating areas, parking rules, helmet rules, licence requirements and app access may change. Always check the operator's official app before riding.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong data-i18n="footerName">Scooter Sharing Israel</strong>
+        <span data-i18n="footerNote">Independent overview. Not affiliated with listed operators.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="blog.html" data-i18n="footerBlog">Blog</a>
+        <a href="faq.html" data-i18n="footerFaq">FAQ</a>
+        <a href="contact.html" data-i18n="footerContact">Contact</a>
+        <a href="methodology.html" data-i18n="footerImprint">Imprint</a>
+      </nav>
+    </div>
+  </footer>
+</div><!-- #app -->
+  <script src="js/providers.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

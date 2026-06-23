@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-i18n-meta="faqMeta" content="Frequently asked questions about shared e-scooters in Israel.">
+  <title data-i18n-title="faqTitleMeta">FAQ | Scooter Sharing Israel</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" data-i18n-html="brandFull">Scooter Sharing <span>Israel</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="compare.html" data-i18n="navCompare">Compare</a>
+        <a href="guide.html" data-i18n="navGuide">Guide</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="faq.html" aria-current="page" data-i18n="navFaq">FAQ</a>
+      </nav>
+      <div class="language-switcher" aria-label="Language">
+        <button type="button" data-lang-button="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-button="he" aria-pressed="false">עברית</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <span class="eyebrow" data-i18n="faqEyebrow">Quick answers</span>
+        <h1 data-i18n="faqH1">Frequently asked questions</h1>
+        <p data-i18n="faqIntro">Common questions about shared e-scooters in Israel: prices, parking, permits, visitor use and public data.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container faq-list">
+        <div class="faq-item"><h3 data-i18n="faq1Q">Which shared scooter operators are publicly confirmed in Israel?</h3><p data-i18n="faq1A">As of 23 June 2026, the rider-facing research set includes Bird, Lime, Dott and Scooty.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq2Q">Is Tel Aviv the main market?</h3><p data-i18n="faq2A">Yes. Tel Aviv-Yafo is the clearest market center and has the strongest public record of permits, parking restrictions and data requirements.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq3Q">Are shared scooters free-floating?</h3><p data-i18n="faq3A">They are generally dockless, but not unconstrained. Apps and municipal rules can enforce operating areas, no-parking zones, slow zones and designated parking cells.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq4Q">Are exact prices public?</h3><p data-i18n="faq4A">Usually not in a stable public tariff. Operators commonly show unlock and minute prices in the app, so this MVP labels exact local prices as app-only or unknown unless publicly verified.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq5Q">Is a helmet required?</h3><p data-i18n="faq5A">The research sources describe helmet requirements in Israel. Always check the current operator safety page and local rules before riding.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq6Q">Can visitors use shared scooters?</h3><p data-i18n="faq6A">Possibly, but it is not guaranteed. Requirements may include age checks, ID, payment method, licence or theory-test proof depending on operator and city.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq7Q">What is GBFS?</h3><p data-i18n="faq7A">GBFS is a public data specification for shared mobility. It can describe vehicles, stations, geofencing zones and system information where operators publish it.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq8Q">Which operators have public Tel Aviv GBFS feeds?</h3><p data-i18n="faq8A">The research found public Tel Aviv GBFS feeds for Bird, Lime and Dott. Dott also has a public Herzliya feed.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq9Q">Why is Scooty marked medium confidence?</h3><p data-i18n="faq9A">Scooty has an official Tel Aviv rider website and app listings, but no public GBFS feed was found and municipal permit linkage should be verified separately.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq10Q">Does this site show live scooter locations?</h3><p data-i18n="faq10A">No. The map is city-level orientation only and does not show live vehicles, stations or availability.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq11Q">Who issues Tel Aviv permits?</h3><p data-i18n="faq11A">The issuing authority referenced in the research is the Municipality of Tel Aviv-Yafo.</p></div>
+        <div class="faq-item"><h3 data-i18n="faq12Q">How often should the data be checked?</h3><p data-i18n="faq12A">For production use, app prices, permits, GBFS feeds and city coverage should be rechecked regularly because shared-mobility operations change quickly.</p></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container disclaimer">
+        <strong data-i18n="faqDisclaimerLabel">Note.</strong> <span data-i18n="faqDisclaimerText">Answers reflect public information checked on 23 June 2026. Verify final rules and prices in the operator app before riding.</span>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong data-i18n="footerName">Scooter Sharing Israel</strong>
+        <span data-i18n="footerNote">Independent overview. Not affiliated with listed operators.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="blog.html" data-i18n="footerBlog">Blog</a>
+        <a href="faq.html" aria-current="page" data-i18n="footerFaq">FAQ</a>
+        <a href="contact.html" data-i18n="footerContact">Contact</a>
+        <a href="methodology.html" data-i18n="footerImprint">Imprint</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/i18n.js"></script>
+</div>
+</body>
+</html>
